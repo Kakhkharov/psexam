@@ -498,7 +498,91 @@
             padding: 40px 0;
             grid-column: 1 / -1;
         }
-    </style>
+    
+/* ===== PROFESSIONAL RESPONSIVE DASHBOARD PATCH ===== */
+html,body{
+    width:100%;
+    min-height:100dvh;
+}
+body{
+    overflow-x:hidden !important;
+}
+.dashboard-container{
+    padding:clamp(8px,1vw,20px);
+    height:calc(100dvh - 70px);
+}
+.cards-grid{
+    grid-template-columns:repeat(auto-fit,minmax(clamp(260px,22vw,380px),1fr)) !important;
+    gap:clamp(12px,1vw,24px) !important;
+}
+.top-navbar{
+    min-height:70px;
+    padding-inline:clamp(12px,2vw,32px);
+    flex-wrap:wrap;
+    gap:12px;
+}
+.center-school-name{
+    font-size:clamp(.75rem,1.2vw,1.2rem);
+}
+.exam-card{
+    min-height:clamp(180px,22vh,280px);
+}
+.subject-top-badge{
+    font-size:clamp(.7rem,.8vw,.95rem);
+}
+.grade-square-shape{
+    font-size:clamp(.7rem,.7vw,.9rem);
+}
+.sub-unit-text{
+    font-size:clamp(.75rem,.8vw,1rem);
+}
+.countdown-box .num{
+    font-size:clamp(.85rem,1vw,1.4rem);
+}
+.countdown-box .lbl{
+    font-size:clamp(.45rem,.5vw,.75rem);
+}
+@media (max-width:768px){
+    .top-navbar{
+        justify-content:center;
+        text-align:center;
+    }
+    .center-school-name{
+        position:static;
+        transform:none;
+        width:100%;
+        order:2;
+    }
+    .right-controls{
+        width:100%;
+        justify-content:center;
+        flex-wrap:wrap;
+    }
+    .filter-btn-group{
+        overflow-x:auto;
+        flex-wrap:nowrap;
+        width:100%;
+        scrollbar-width:none;
+    }
+    .filter-btn-group::-webkit-scrollbar{
+        display:none;
+    }
+    .filter-btn{
+        flex-shrink:0;
+    }
+}
+@media (min-width:2560px){
+    html{font-size:20px;}
+    .cards-grid{gap:32px !important;}
+    .exam-card{min-height:260px;}
+}
+@media (min-width:3840px){
+    html{font-size:24px;}
+    .cards-grid{gap:40px !important;}
+    .exam-card{min-height:320px;}
+}
+
+</style>
 </head>
 <body>
 
